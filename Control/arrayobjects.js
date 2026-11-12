@@ -18,8 +18,8 @@ const anotherArray=[
         name:"this"
     },
     {
-        304,
-        "Out"
+        304
+        :"Out"
     }
 ]
 
