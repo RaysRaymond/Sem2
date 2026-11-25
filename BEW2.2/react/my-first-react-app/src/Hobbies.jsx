@@ -19,7 +19,7 @@ const Hobbies = () => {
         <li key={index}>{hobby}</li>
       ))}
     </ul>
-  );
+  ); //we put key inside because we are rendering multiple things to uniquely identify each individual things that are running through a loop so that when you have the data react will know whats the react index value that are uniquely assigned to the data react will know which data to update based on the id
   return proHobbiesXML;
 };
 
