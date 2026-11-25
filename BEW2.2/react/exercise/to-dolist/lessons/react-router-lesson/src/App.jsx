@@ -1,6 +1,11 @@
 import { BrowserRouter, Routes, Route, Link, NavLink } from "react-router";
 import "./App.css";
-import Navigation from "./Navigation";
+import Navigation from "./components/Navigation.jsx";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
+import "./App.css";
 
 /*definition:
 
@@ -13,18 +18,6 @@ import Navigation from "./Navigation";
 
 //a single route is the homepage, it usually follows with only a slash. /home instead of /home/about
 
-function Home() {
-  return <h1>Home Page</h1>;
-}
-
-function About() {
-  return <h1>About</h1>;
-}
-
-function Blog() {
-  return <h1>Blog page</h1>;
-}
-
 //you have three sample components, and
 
 const App = () => {
@@ -33,8 +26,10 @@ const App = () => {
       <Navigation />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/" element={<About />} />
-        <Route path="/" element={<Blog />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:id" element={<BlogPost />}></Route>
+        <Route path="comments" element={<Comments />} />
       </Routes>
     </BrowserRouter>
   );
