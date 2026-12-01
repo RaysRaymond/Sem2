@@ -1,19 +1,17 @@
-import {Link, Outlet, useNavigate, useParams } from "react-router";
+import { useNavigate } from "react-router"; // Matches your App.jsx import
 
-let navigate = useNavigate()
-const goBack = () => {
-  navigate("/blog")
-}
+// 1. The component MUST be defined as a function: () => { ... }
 const BlogPost = () => {
-  let { id } = useParams();
+  
+  const navigate = useNavigate();
+
   return (
-    <div>
-      <h1>Blog Post ID: {id}</h1>
-      <p>This is the content for blog post ID:{id}</p>
-      <Link to ={`/blog/${id}/comments`}>View Comments</Link>
-      <Outlet />
-      <button onClick={goBack}>
-        Back to Blog
+    <div className="container mt-4">
+      <h1>Blog Post Details</h1>
+      <p>This is the details page for a specific blog post.</p>
+
+      <button className="btn btn-secondary" onClick={() => navigate("/blog")}>
+        Go Back to Blog
       </button>
     </div>
   );

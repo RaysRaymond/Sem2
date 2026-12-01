@@ -1,4 +1,21 @@
-const TodoItem = ({ label, isCompleted }) => (
+export default function TodoItem ({id,label, isCompleted,
+})
+
+
+
+const handleDeleteClick = () => {
+  deleteTodoFromTodoItem(id)
+}
+
+const handleCheckboxClick = () => {
+    toggleIsCompleted
+  }
+
+  const handleDeleteClick = () => {
+    deleteTodoFromTodoItem(id)
+  }
+
+const TodoItem = ({ label, isCompleted, isCompleted, toggleIsCompleted}) => (
   <li className="list-group-item d-flex justify-content-between align-items-center">
     <div>
       <button

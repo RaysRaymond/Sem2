@@ -1,5 +1,7 @@
+import { useParams } from "react-router";
+
 const Comments = () => {
-  let { id } = useParams();
+  const { id } = useParams();
   return (
     <div>
       <h2>Comments for Blog Post ID: {id}</h2>

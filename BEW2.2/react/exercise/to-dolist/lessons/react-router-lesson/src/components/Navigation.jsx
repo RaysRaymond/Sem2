@@ -1,51 +1,49 @@
-import { Link, NavLink } from "react-router";
+import { NavLink, useLocation } from "react-router";
 
 const Navigation = () => {
+  const { pathname } = useLocation();
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-light">
-      <div className="container-fluid">
+    <nav className="navbar">
+      <div className="nav-inner">
         <NavLink
-          className={({ isActive }) =>
-            isActive ? "navbar-brand active" : "navbar-brand"
-          }
+          end
           to="/"
+          className={({ isActive }) => (isActive ? "navbar-brand active" : "navbar-brand")}
         >
+          <span className="brand-mark" aria-hidden="true">¶</span>
           Simple Blog
         </NavLink>
-        <div className="collapse navbar-collapse">
-          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <NavLink
-                className={({ isActive }) =>
-                  isActive ? "nav-link active" : "nav-link"
-                }
-                to="/"
-              >
-                Home
-              </NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink
-                className={({ isActive }) =>
-                  isActive ? "nav-link active" : "nav-link"
-                }
-                to="/about"
-              >
-                About
-              </NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink
-                className={({ isActive }) =>
-                  isActive ? "nav-link active" : "nav-link"
-                }
-                to="/blog"
-              >
-                Blog
-              </NavLink>
-            </li>
-          </ul>
-        </div>
+        <ul className="navbar-nav">
+          <li className="nav-item">
+            <NavLink
+              end
+              to="/"
+              className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+            >
+              Home
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink
+              to="/about"
+              className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+            >
+              About
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink
+              to="/blog"
+              className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+            >
+              Blog
+            </NavLink>
+          </li>
+        </ul>
+        <span className="nav-path" title="Current router location">
+          <span className="nav-dot" aria-hidden="true" />
+          {pathname}
+        </span>
       </div>
     </nav>
   );

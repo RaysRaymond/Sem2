@@ -6,6 +6,7 @@ import About from "./pages/About";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import "./App.css";
+import Comments from "./components/Comments.jsx";
 
 /*definition:
 
